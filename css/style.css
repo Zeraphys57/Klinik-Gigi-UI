@@ -1,0 +1,80 @@
+body {
+    background-color: #f8f9fa; 
+    font-family: 'Poppins', sans-serif; 
+}
+
+.card-header {
+    border-bottom: 0;
+}
+
+.card {
+    transition: transform 0.2s ease-in-out;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.form-floating > .form-control:focus ~ label,
+.form-floating > .form-control:not(:placeholder-shown) ~ label {
+    opacity: .65;
+    transform: scale(.85) translateY(-.5rem) translateX(.15rem);
+    color: #0d6efd;
+}
+
+.form-floating > label {
+    padding-left: 2rem; 
+}
+
+.form-floating > .form-control {
+    padding-left: 2rem; 
+}
+
+.form-floating i {
+    position: absolute;
+    left: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #6c757d; 
+}
+
+.form-floating .form-control:focus ~ i {
+    color: #0d6efd; 
+}
+
+
+#registrationForm .form-floating:focus-within i,
+#registrationForm .form-floating > .form-control:focus ~ label,
+#registrationForm .form-floating > .form-control:not(:placeholder-shown) ~ label {
+    color: #0d6efd; 
+}
+
+#loginForm .form-floating:focus-within i,
+#loginForm .form-floating > .form-control:focus ~ label,
+#loginForm .form-floating > .form-control:not(:placeholder-shown) ~ label {
+    color: #198754; 
+}
+
+.btn-primary {
+    background-color: #0d6efd;
+    border-color: #0d6efd;
+}
+
+.btn-primary:hover {
+    background-color: #0b5ed7;
+    border-color: #0a58ca;
+}
+
+.btn-success {
+    background-color: #198754;
+    border-color: #198754;
+}
+
+.btn-success:hover {
+    background-color: #157347;
+    border-color: #146c43;
+}
+
+.text-white-75 {
+    color: rgba(255, 255, 255, 0.75) !important;
+}

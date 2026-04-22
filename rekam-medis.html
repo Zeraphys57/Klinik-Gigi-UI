@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rekam Medis Pasien - Klinik Gigi</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        body { overflow-x: hidden; background-color: #f8f9fa; }
+        #wrapper { display: flex; }
+        #sidebar-wrapper { min-height: 100vh; width: 15rem; background-color: #343a40; flex-shrink: 0; }
+        #sidebar-wrapper .sidebar-heading { padding: 0.875rem 1.25rem; font-size: 1.2rem; color: #fff; border-bottom: 1px solid rgba(255,255,255,.1); }
+        #sidebar-wrapper .list-group-item { border: none; border-radius: 0; color: #f8f9fa; background-color: #343a40; padding: 1rem 1.5rem; transition: background-color 0.2s ease; font-size: 1.1em;}
+        #sidebar-wrapper .list-group-item:hover { background-color: #495057; color: #fff; }
+        #sidebar-wrapper .list-group-item.active { background-color: #007bff; color: #fff; font-weight: bold; }
+        #sidebar-wrapper .list-group-item i { margin-right: 0.75rem; width: 1.25rem; text-align: center; }
+        #page-content-wrapper { min-width: calc(100vw - 15rem); width: 100%; }
+        .navbar { background-color: #fff; border-bottom: 1px solid #dee2e6; padding: 0.5rem 1rem; box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075); }
+        .navbar-brand { color: #343a40; font-weight: bold; }
+        .nav-link { color: #343a40 !important; font-weight: bold;}
+        
+        /* Peta Gigi Styling */
+        .tooth { width: 30px; height: 30px; border: 1px solid #ccc; display: inline-flex; justify-content: center; align-items: center; margin: 2px; cursor: pointer; border-radius: 5px; font-size: 0.8em; transition: all 0.2s; }
+        .tooth.selected { background-color: #007bff; color: white; border-color: #007bff; }
+        .tooth.problematic { background-color: #dc3545; color: white; border-color: #dc3545; }
+        .tooth:hover:not(.problematic) { background-color: #e2e6ea; }
+        .dental-quadrant { display: flex; flex-wrap: wrap; justify-content: center; margin-bottom: 10px; }
+        .quadrant-title { width: 100%; text-align: center; font-weight: bold; margin-bottom: 5px; color: #555; }
+        .dental-chart-row { display: flex; justify-content: center; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+    <div class="d-flex" id="wrapper">
+        <div class="bg-dark border-right" id="sidebar-wrapper">
+            <div class="sidebar-heading text-white text-center py-4 fs-4">Klinik Gigi</div>
+            <div class="list-group list-group-flush">
+                <a href="index.html" class="list-group-item list-group-item-action bg-dark text-white">
+                    <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                </a>
+                <a href="jadwal-janji.html" class="list-group-item list-group-item-action bg-dark text-white">
+                    <i class="fas fa-calendar-alt me-2"></i>Jadwal Janji
+                </a>
+                <a href="rekam-medis.html" class="list-group-item list-group-item-action bg-dark text-white active">
+                    <i class="fas fa-notes-medical me-2"></i>Rekam Medis
+                </a>
+                <a href="https://bryan-jacquellino.vercel.app" class="list-group-item list-group-item-action bg-dark text-white">
+                    <i class="fas fa-sign-out-alt me-2"></i>Logout
+                </a>
+            </div>
+        </div>
+
+        <div id="page-content-wrapper">
+            <nav class="navbar navbar-expand-lg navbar-light bg-light border-bottom">
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav ms-auto mt-2 mt-lg-0">
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
+                                <i class="fas fa-user-md me-2"></i>Dr. Bryan
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+                                <li><a class="dropdown-item" href="index.html">Logout</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <div class="container-fluid p-4">
+                <h1 class="mt-4 mb-4">Rekam Medis Pasien</h1>
+                
+                <div class="card shadow mb-4">
+                    <div class="card-header bg-primary text-white"><h5 class="mb-0">Pencarian Pasien</h5></div>
+                    <div class="card-body">
+                        <div class="input-group mb-3">
+                            <input type="text" id="searchInput" class="form-control" placeholder="Cari pasien berdasarkan ID atau Nama (Ketik apa saja dan tekan enter)...">
+                            <button class="btn btn-primary" type="button" id="searchButton"><i class="fas fa-search me-2"></i>Cari</button>
+                        </div>
+                        <div id="patientSearchResults" class="list-group"></div>
+                    </div>
+                </div>
+
+                <div class="card shadow mb-4">
+                    <div class="card-header bg-info text-white"><h5 class="mb-0">Detail Pasien Terpilih</h5></div>
+                    <div class="card-body" id="selectedPatientDetails">
+                        <p class="text-muted">Pilih pasien dari hasil pencarian di atas.</p>
+                    </div>
+                </div>
+
+                <div class="card shadow">
+                    <div class="card-header bg-success text-white d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">Riwayat Rekam Medis</h5>
+                        <button class="btn btn-light btn-sm" id="addRekamMedisBtn"><i class="fas fa-plus me-2"></i>Tambah Rekam Medis</button>
+                    </div>
+                    <div class="card-body">
+                        <div id="medicalRecordsList">
+                            <p class="text-muted text-center">Riwayat akan dimuat setelah pasien dipilih.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="rekamMedisModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="rekamMedisModalLabel">Tambah Rekam Medis</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form id="formRekamMedis" onsubmit="event.preventDefault(); submitDummyRecord();">
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Tanggal Berobat</label>
+                                <input type="date" class="form-control" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Dokter yang Menangani</label>
+                                <select class="form-select" required>
+                                    <option value="1">Drg. Sarah Wijaya (Sp.Ort)</option>
+                                    <option value="2">Drg. Budi Santoso (Sp.KG)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Keluhan</label>
+                            <textarea class="form-control" rows="2" required></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Diagnosa</label>
+                            <textarea class="form-control" rows="2" required></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Pengobatan</label>
+                            <textarea class="form-control" rows="2" required></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Resep Obat</label>
+                            <textarea class="form-control" rows="2"></textarea>
+                        </div>
+                        
+                        <h6 class="mt-4">Peta Gigi (Odontogram)</h6>
+                        <div id="dental-chart-container" class="border p-3 rounded mb-3 bg-light">
+                            </div>
+                        <p class="mt-2 mb-0"><small>Klik gigi untuk menandai (biru). Gigi berwarna merah adalah gigi dengan riwayat masalah.</small></p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                        <button type="submit" class="btn btn-primary">Simpan Rekam Medis</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 9999">
+        <div id="actionToast" class="toast align-items-center text-white bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body" id="toastMessage">
+                    <i class="fas fa-check-circle me-2"></i> Berhasil!
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // -- FUNGSI TOAST GLOBAL --
+        function showToast(message, type = 'success') {
+            const toastEl = document.getElementById('actionToast');
+            toastEl.className = `toast align-items-center text-white bg-${type} border-0`;
+            let icon = type === 'success' ? 'fa-check-circle' : 'fa-info-circle';
+            document.getElementById('toastMessage').innerHTML = `<i class="fas ${icon} me-2"></i> ${message}`;
+            new bootstrap.Toast(toastEl).show();
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const rekamMedisModal = new bootstrap.Modal(document.getElementById('rekamMedisModal'));
+            const searchInput = document.getElementById('searchInput');
+            const patientSearchResults = document.getElementById('patientSearchResults');
+            const selectedPatientDetails = document.getElementById('selectedPatientDetails');
+            const medicalRecordsList = document.getElementById('medicalRecordsList');
+            let isPatientSelected = false;
+
+            // -- PETA GIGI LOGIC (Frontend Only) --
+            function generateDentalChart() {
+                const quadrants = {
+                    'Atas Kanan (10)': [18, 17, 16, 15, 14, 13, 12, 11],
+                    'Atas Kiri (20)': [21, 22, 23, 24, 25, 26, 27, 28],
+                    'Bawah Kiri (30)': [31, 32, 33, 34, 35, 36, 37, 38],
+                    'Bawah Kanan (40)': [48, 47, 46, 45, 44, 43, 42, 41]
+                };
+                let html = '';
+                for (const title in quadrants) {
+                    html += `<div class="dental-chart-row"><div class="dental-quadrant"><div class="quadrant-title">${title}</div>`;
+                    quadrants[title].forEach(toothNum => {
+                        html += `
+                            <div class="d-inline-block text-center">
+                                <label class="tooth" data-tooth-num="${toothNum}">${toothNum}</label>
+                            </div>`;
+                    });
+                    html += `</div></div>`;
+                }
+                document.getElementById('dental-chart-container').innerHTML = html;
+
+                // Tambahkan event listener untuk seleksi
+                document.querySelectorAll('.tooth').forEach(tooth => {
+                    tooth.addEventListener('click', function() {
+                        if(!this.classList.contains('problematic')) {
+                            this.classList.toggle('selected');
+                        }
+                    });
+                });
+            }
+
+            // Fungsi untuk menandai gigi bermasalah palsu (Dummy Data)
+            function mockProblematicTeeth() {
+                // Bersihkan dulu
+                document.querySelectorAll('.tooth').forEach(t => t.className = 'tooth');
+                
+                // Tambahkan merah ke gigi 16 dan 34
+                const badTeeth = [16, 34];
+                badTeeth.forEach(num => {
+                    const el = document.querySelector(`.tooth[data-tooth-num="${num}"]`);
+                    if(el) {
+                        el.classList.add('problematic');
+                        el.setAttribute('data-bs-toggle', 'popover');
+                        el.setAttribute('data-bs-trigger', 'hover');
+                        el.setAttribute('data-bs-title', `Riwayat Gigi #${num}`);
+                        el.setAttribute('data-bs-content', 'Pernah dilakukan penambalan komposit pada 12 Feb 2025.');
+                        new bootstrap.Popover(el);
+                    }
+                });
+            }
+
+            generateDentalChart();
+
+            // -- PENCARIAN PASIEN PALSU --
+            document.getElementById('searchButton').addEventListener('click', function() {
+                if(searchInput.value.trim() === '') return;
+                
+                patientSearchResults.innerHTML = `
+                    <a href="#" class="list-group-item list-group-item-action" onclick="pilihPasien()">
+                        <strong>Budi Santoso</strong> (ID: P-001)
+                    </a>
+                `;
+            });
+
+            // Trigger search on enter
+            searchInput.addEventListener('keyup', (e) => { if(e.key === "Enter") document.getElementById('searchButton').click(); });
+
+            // -- PILIH PASIEN (Load Dummy UI) --
+            window.pilihPasien = function() {
+                isPatientSelected = true;
+                patientSearchResults.innerHTML = '';
+                searchInput.value = '';
+                
+                selectedPatientDetails.innerHTML = `
+                    <p class="mb-1"><strong>ID Pasien:</strong> P-001</p>
+                    <p class="mb-1"><strong>Nama:</strong> Budi Santoso</p>
+                    <p class="mb-0"><strong>Umur:</strong> 34 Tahun | <strong>Alergi:</strong> Tidak Ada</p>
+                `;
+
+                medicalRecordsList.innerHTML = `
+                    <div class="card mb-3 border-start border-4 border-primary">
+                        <div class="card-header d-flex justify-content-between align-items-center bg-white py-2">
+                            <strong class="text-primary">12 Februari 2025</strong>
+                            <div class="ms-auto">
+                                <button class="btn btn-sm btn-outline-danger" onclick="showToast('Riwayat rekam medis dihapus', 'danger')"><i class="fas fa-trash-alt"></i></button>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <p class="mb-1"><strong>Keluhan:</strong> Gigi geraham atas kanan ngilu saat minum dingin.</p>
+                            <p class="mb-1"><strong>Diagnosa:</strong> Karies dentin (Gigi 16).</p>
+                            <p class="mb-1"><strong>Pengobatan:</strong> Penambalan dengan resin komposit.</p>
+                            <p class="mb-1"><strong>Gigi Bermasalah:</strong> 16</p>
+                            <p class="mt-2 mb-0 fst-italic small text-muted">Ditangani oleh: Drg. Sarah Wijaya</p>
+                        </div>
+                    </div>
+                `;
+
+                mockProblematicTeeth();
+            };
+
+            // -- TOMBOL TAMBAH REKAM MEDIS --
+            document.getElementById('addRekamMedisBtn').addEventListener('click', function() {
+                if(!isPatientSelected) {
+                    showToast('Silakan cari dan pilih pasien terlebih dahulu.', 'danger');
+                    return;
+                }
+                document.getElementById('formRekamMedis').reset();
+                document.querySelectorAll('.tooth.selected').forEach(t => t.classList.remove('selected'));
+                rekamMedisModal.show();
+            });
+
+            // -- SUBMIT REKAM MEDIS --
+            window.submitDummyRecord = function() {
+                rekamMedisModal.hide();
+                showToast('Data Rekam Medis berhasil disimpan ke dalam sistem (Mode Demo).');
+            };
+        });
+    </script>
+</body>
+</html>

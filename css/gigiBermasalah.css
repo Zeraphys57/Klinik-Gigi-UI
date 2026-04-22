@@ -1,0 +1,13 @@
+/* Untuk gigi yang BARU DIPILIH di sesi ini */
+.tooth.selected { 
+    background-color: #0d6efd; /* Biru */
+    color: white; 
+    border-color: #0d6efd; 
+}
+
+/* Untuk gigi yang PUNYA RIWAYAT masalah */
+.tooth.problematic { 
+    background-color: #dc3545; /* Merah */
+    color: white; 
+    border-color: #dc3545; 
+}

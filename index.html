@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Dokter - Klinik Gigi</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            overflow-x: hidden;
+            background-color: #f8f9fa;
+        }
+        #wrapper {
+            display: flex;
+        }
+        /* Sidebar selalu terlihat, tidak ada margin negatif */
+        #sidebar-wrapper {
+            min-height: 100vh;
+            width: 15rem; /* Lebar tetap */
+            background-color: #343a40; /* Background sidebar hitam gelap */
+            transition: none; /* Hapus transisi jika tidak ada toggle */
+            flex-shrink: 0; /* Pastikan sidebar tidak mengecil */
+        }
+        #sidebar-wrapper .sidebar-heading {
+            padding: 0.875rem 1.25rem;
+            font-size: 1.2rem;
+            color: #fff; /* Pastikan teks heading putih */
+            border-bottom: 1px solid rgba(255,255,255,.1); /* Garis bawah tipis untuk heading */
+        }
+        #sidebar-wrapper .list-group {
+            width: 15rem;
+        }
+        #page-content-wrapper {
+            min-width: calc(100vw - 15rem); /* Sesuaikan lebar konten dengan sidebar */
+            width: 100%;
+            padding-left: 0; /* Pastikan tidak ada padding kiri tambahan */
+        }
+        
+        /* --- Styling untuk Sidebar Menu Items --- */
+        #sidebar-wrapper .list-group-item {
+            border: none; /* Hapus border antar item */
+            border-radius: 0; /* Hapus border-radius */
+            color: #f8f9fa; /* Warna teks putih keabu-abuan */
+            background-color: #343a40; /* Warna background gelap */
+            padding: 1rem 1.5rem; /* Padding yang konsisten */
+            transition: background-color 0.2s ease, color 0.2s ease; /* Transisi hover */
+            font-size: 1.1em; /* Ukuran font sedikit lebih besar */
+        }
+        #sidebar-wrapper .list-group-item:hover {
+            background-color: #495057; /* Warna lebih terang saat hover */
+            color: #fff;
+        }
+        #sidebar-wrapper .list-group-item.active {
+            background-color: #007bff; /* Warna aktif biru */
+            color: #fff;
+            font-weight: bold; /* Teks aktif lebih tebal */
+        }
+        #sidebar-wrapper .list-group-item i {
+            margin-right: 0.75rem; /* Jarak ikon dengan teks */
+            width: 1.25rem; /* Lebar tetap untuk ikon agar rata */
+            text-align: center;
+        }
+
+        /* --- Styling untuk Navbar --- */
+        .navbar {
+            background-color: #fff;
+            border-bottom: 1px solid #dee2e6;
+            padding: 0.5rem 1rem; /* Sesuaikan padding navbar */
+            box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075); /* Sedikit shadow */
+        }
+        .navbar-brand {
+            color: #343a40;
+            font-weight: bold;
+            padding-left: 1rem; /* Padding agar tidak terlalu mepet kiri */
+        }
+        /* Untuk dropdown nama user */
+        .nav-item.dropdown .nav-link {
+            color: #343a40 !important;
+            font-weight: bold;
+        }
+        .dropdown-menu {
+            border: none;
+            box-shadow: 0 0.5rem 1rem rgba(0,0,0,.15);
+        }
+        .dropdown-item {
+            color: #343a40;
+        }
+        .dropdown-item:hover {
+            background-color: #f8f9fa;
+            color: #007bff;
+        }
+        
+        /* Statistik Cards */
+        .statistic-card {
+            background-color: #fff;
+            border-radius: 0.5rem;
+            box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+            padding: 1.5rem;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        .statistic-card .icon {
+            font-size: 2.5rem;
+            color: #007bff;
+            margin-bottom: 0.5rem;
+        }
+        .statistic-card .value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #343a40;
+        }
+        .statistic-card .label {
+            font-size: 1rem;
+            color: #6c757d;
+        }
+
+        .riwayat-scrollable {
+            max-height: 400px; 
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="d-flex" id="wrapper">
+        
+        <div class="bg-dark border-right" id="sidebar-wrapper">
+            <div class="sidebar-heading text-white text-center py-4 fs-4">Klinik Gigi</div>
+            <div class="list-group list-group-flush">
+                <a href="index.html" class="list-group-item list-group-item-action bg-dark text-white active">
+                    <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                </a>
+                <a href="jadwal-janji.html" class="list-group-item list-group-item-action bg-dark text-white">
+                    <i class="fas fa-calendar-alt me-2"></i>Jadwal Janji
+                </a>
+                <a href="rekam-medis.html" class="list-group-item list-group-item-action bg-dark text-white">
+                    <i class="fas fa-notes-medical me-2"></i>Rekam Medis
+                </a>
+                <a href="https://bryan-jacquellino.vercel.app" class="list-group-item list-group-item-action bg-dark text-white">
+                    <i class="fas fa-sign-out-alt me-2"></i>Logout
+                </a>
+            </div>
+        </div>
+        <div id="page-content-wrapper">
+            <nav class="navbar navbar-expand-lg navbar-light bg-light border-bottom">
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav ms-auto mt-2 mt-lg-0">
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Dr. Bryan
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+                                <li><a class="dropdown-item" href="login.html">Logout</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <div class="container-fluid py-4">
+                <h1 class="mb-4">Dashboard Dokter</h1>
+
+                <div class="row">
+                    <div class="col-lg-4 col-md-6">
+                        <div class="statistic-card">
+                            <div class="icon"><i class="fas fa-users"></i></div>
+                            <div class="value">142</div>
+                            <div class="label">Total Pasien</div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <div class="statistic-card">
+                            <div class="icon"><i class="fas fa-calendar-check"></i></div>
+                            <div class="value">15</div>
+                            <div class="label">Janji Temu Hari Ini</div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <div class="statistic-card">
+                            <div class="icon"><i class="fas fa-notes-medical"></i></div>
+                            <div class="value">320</div>
+                            <div class="label">Rekam Medis Tercatat</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card mb-4">
+                    <div class="card-header">
+                        Cari Pasien (Untuk Rekam Medis)
+                    </div>
+                    <div class="card-body">
+                        <div class="input-group mb-3">
+                            <input type="text" id="searchInput" class="form-control" placeholder="Cari pasien berdasarkan nama..." aria-label="Cari pasien">
+                            <button class="btn btn-outline-secondary" type="button" id="searchButton"><i class="fas fa-search"></i></button>
+                        </div>
+                        <div class="table-responsive riwayat-scrollable">
+                            <table class="table table-striped table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Nama Lengkap</th>
+                                        <th>Umur</th>
+                                        <th>Tempat Tinggal</th>
+                                        <th>Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="pasienListBody">
+                                    <tr>
+                                        <td>P-001</td>
+                                        <td>Budi Santoso</td>
+                                        <td>34</td>
+                                        <td>Yogyakarta</td>
+                                        <td>
+                                            <a href="rekam-medis.html" class="btn btn-sm btn-primary"><i class="fas fa-notes-medical me-1"></i>Rekam Medis</a>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>P-002</td>
+                                        <td>Siti Aminah</td>
+                                        <td>28</td>
+                                        <td>Sleman</td>
+                                        <td>
+                                            <a href="rekam-medis.html" class="btn btn-sm btn-primary"><i class="fas fa-notes-medical me-1"></i>Rekam Medis</a>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>P-003</td>
+                                        <td>Andi Wijaya</td>
+                                        <td>45</td>
+                                        <td>Bantul</td>
+                                        <td>
+                                            <a href="rekam-medis.html" class="btn btn-sm btn-primary"><i class="fas fa-notes-medical me-1"></i>Rekam Medis</a>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Skrip API fetch sudah dihapus karena ini halaman statis untuk portofolio.
+        // Tombol search di-disable logicnya agar tidak memunculkan error di console.
+        const searchInput = document.getElementById('searchInput');
+        const searchButton = document.getElementById('searchButton');
+        const tbody = document.getElementById('pasienListBody');
+        const originalRows = tbody.innerHTML;
+
+        searchButton.addEventListener('click', function() {
+            if (searchInput.value.trim() !== "") {
+                tbody.innerHTML = '<tr><td colspan="5" class="text-center text-muted">Mode Portofolio: Fitur pencarian dinonaktifkan.</td></tr>';
+            } else {
+                tbody.innerHTML = originalRows;
+            }
+        });
+
+        searchInput.addEventListener('input', function() {
+            if (this.value === "") {
+                tbody.innerHTML = originalRows;
+            }
+        });
+    });
+    </script>
+</body>
+</html>

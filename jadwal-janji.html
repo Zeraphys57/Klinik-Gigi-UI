@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jadwal Janji Temu - Klinik Gigi</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/main.min.css' rel='stylesheet' />
+    <style>
+        body { overflow-x: hidden; background-color: #f8f9fa; }
+        #wrapper { display: flex; }
+        #sidebar-wrapper { min-height: 100vh; width: 15rem; background-color: #343a40; flex-shrink: 0; }
+        #sidebar-wrapper .sidebar-heading { padding: 0.875rem 1.25rem; font-size: 1.2rem; color: #fff; border-bottom: 1px solid rgba(255,255,255,.1); }
+        #sidebar-wrapper .list-group-item { border: none; border-radius: 0; color: #f8f9fa; background-color: #343a40; padding: 1rem 1.5rem; transition: background-color 0.2s ease; font-size: 1.1em;}
+        #sidebar-wrapper .list-group-item:hover { background-color: #495057; color: #fff; }
+        #sidebar-wrapper .list-group-item.active { background-color: #007bff; color: #fff; font-weight: bold; }
+        #sidebar-wrapper .list-group-item i { margin-right: 0.75rem; width: 1.25rem; text-align: center; }
+        #page-content-wrapper { min-width: calc(100vw - 15rem); width: 100%; }
+        .navbar { background-color: #fff; border-bottom: 1px solid #dee2e6; padding: 0.5rem 1rem; box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075); }
+        .navbar-brand { color: #343a40; font-weight: bold; }
+        .nav-link { color: #343a40 !important; font-weight: bold;}
+        .card { margin-bottom: 20px; box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075); }
+        .fc-event { cursor: pointer; }
+        .hari-libur-spesial { background-color: #FFDDDD !important; border: 1px solid #FFCCCC !important; }
+        .hari-libur-spesial .fc-daygrid-day-number { color: #CC0000; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="d-flex" id="wrapper">
+        <div class="bg-dark border-right" id="sidebar-wrapper">
+            <div class="sidebar-heading text-white text-center py-4 fs-4">Klinik Gigi</div>
+            <div class="list-group list-group-flush">
+                <a href="index.html" class="list-group-item list-group-item-action bg-dark text-white">
+                    <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                </a>
+                <a href="jadwal-janji.html" class="list-group-item list-group-item-action bg-dark text-white active">
+                    <i class="fas fa-calendar-alt me-2"></i>Jadwal Janji
+                </a>
+                <a href="rekam-medis.html" class="list-group-item list-group-item-action bg-dark text-white">
+                    <i class="fas fa-notes-medical me-2"></i>Rekam Medis
+                </a>
+                <a href="https://bryan-jacquellino.vercel.app" class="list-group-item list-group-item-action bg-dark text-white">
+                    <i class="fas fa-sign-out-alt me-2"></i>Logout
+                </a>
+            </div>
+        </div>
+
+        <div id="page-content-wrapper">
+            <nav class="navbar navbar-expand-lg navbar-light bg-light border-bottom">
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav ms-auto mt-2 mt-lg-0">
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Dr. Bryan
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+                                <li><a class="dropdown-item" href="index.html">Logout</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <div class="container-fluid py-4">
+                <h1 class="mb-4">Jadwal Janji Temu</h1>
+
+                <div class="card mb-4">
+                    <div class="card-header bg-warning text-dark fw-bold">
+                        Janji Temu Menunggu Konfirmasi
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-striped">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Pasien</th>
+                                        <th>Dokter</th>
+                                        <th>Tanggal Janji</th>
+                                        <th>Keluhan</th>
+                                        <th>Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Budi Santoso</td>
+                                        <td>Drg. Sarah Wijaya</td>
+                                        <td>26 April 2026</td>
+                                        <td>Gigi ngilu saat minum dingin</td>
+                                        <td>
+                                            <button class="btn btn-sm btn-primary" onclick="showToast('Konfirmasi berhasil dikirim ke pasien!')">
+                                                Konfirmasi
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Siti Aminah</td>
+                                        <td>Drg. Budi Santoso</td>
+                                        <td>27 April 2026</td>
+                                        <td>Pembersihan karang gigi rutin</td>
+                                        <td>
+                                            <button class="btn btn-sm btn-primary" onclick="showToast('Konfirmasi berhasil dikirim ke pasien!')">
+                                                Konfirmasi
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header bg-primary text-white fw-bold">
+                        Kalender Janji Temu
+                    </div>
+                    <div class="card-body">
+                        <div id="calendar"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="appointmentDetailModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Detail Janji Temu</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p><strong>Pasien:</strong> <span id="detailNamaPasien"></span></p>
+                    <p><strong>Dokter:</strong> <span id="detailNamaDokter"></span></p>
+                    <p><strong>Tanggal:</strong> <span id="detailTanggal"></span></p>
+                    <p><strong>Waktu:</strong> <span id="detailJam"></span></p>
+                    <p><strong>Keluhan:</strong> <span id="detailKeluhan"></span></p>
+                    <p><strong>Status:</strong> <span class="badge bg-success" id="detailStatus"></span></p>
+                    <div class="mt-4">
+                        <button type="button" class="btn btn-warning me-2" data-bs-dismiss="modal" onclick="showToast('Mode Edit dinonaktifkan di versi demo.')">Edit Status</button>
+                        <button type="button" class="btn btn-danger" data-bs-dismiss="modal" onclick="showToast('Jadwal dihapus dari sistem.')">Hapus Janji</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 9999">
+        <div id="actionToast" class="toast align-items-center text-white bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body" id="toastMessage">
+                    <i class="fas fa-check-circle me-2"></i> Aksi berhasil dilakukan!
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.js'></script>
+    <script>
+        // Fungsi Toast Global
+        function showToast(message) {
+            document.getElementById('toastMessage').innerHTML = `<i class="fas fa-info-circle me-2"></i> ${message}`;
+            var toastEl = document.getElementById('actionToast');
+            var toast = new bootstrap.Toast(toastEl);
+            toast.show();
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const appointmentDetailModal = new bootstrap.Modal(document.getElementById('appointmentDetailModal'));
+            const calendarEl = document.getElementById('calendar');
+            
+            // Inisialisasi FullCalendar dengan Data Dummy
+            const calendar = new FullCalendar.Calendar(calendarEl, {
+                initialView: 'dayGridMonth',
+                locale: 'id',
+                headerToolbar: {
+                    left: 'prev,next today',
+                    center: 'title',
+                    right: 'dayGridMonth,timeGridWeek,timeGridDay'
+                },
+                dayCellDidMount: function(info) {
+                    const dayOfWeek = info.date.getDay(); 
+                    if (dayOfWeek === 0 || dayOfWeek === 3) {
+                        info.el.classList.add('hari-libur-spesial');
+                    }
+                },
+                // Data Dummy agar kalender terlihat hidup
+                events: [
+                    {
+                        title: '09:00 - Budi Santoso',
+                        start: new Date().toISOString().split('T')[0] + 'T09:00:00', // Hari ini
+                        color: '#28a745', // Hijau (Selesai/Dijadwalkan)
+                        extendedProps: {
+                            nama_pasien: 'Budi Santoso',
+                            nama_dokter: 'Drg. Sarah Wijaya',
+                            jam_janji: '09:00',
+                            keluhan: 'Kontrol behel bulanan',
+                            status: 'Dijadwalkan'
+                        }
+                    },
+                    {
+                        title: '13:00 - Siti Aminah',
+                        start: new Date(new Date().setDate(new Date().getDate() + 2)).toISOString().split('T')[0] + 'T13:00:00', // Lusa
+                        color: '#007bff', // Biru
+                        extendedProps: {
+                            nama_pasien: 'Siti Aminah',
+                            nama_dokter: 'Drg. Budi Santoso',
+                            jam_janji: '13:00',
+                            keluhan: 'Tambal gigi berlubang',
+                            status: 'Dijadwalkan'
+                        }
+                    }
+                ],
+                eventClick: function(info) {
+                    const event = info.event;
+                    document.getElementById('detailNamaPasien').textContent = event.extendedProps.nama_pasien;
+                    document.getElementById('detailNamaDokter').textContent = event.extendedProps.nama_dokter;
+                    document.getElementById('detailTanggal').textContent = new Date(event.start).toLocaleDateString('id-ID', { dateStyle: 'full' });
+                    document.getElementById('detailJam').textContent = event.extendedProps.jam_janji;
+                    document.getElementById('detailKeluhan').textContent = event.extendedProps.keluhan;
+                    document.getElementById('detailStatus').textContent = event.extendedProps.status;
+
+                    appointmentDetailModal.show();
+                }
+            });
+            calendar.render();
+        });
+    </script>
+</body>
+</html>

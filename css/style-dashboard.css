@@ -1,0 +1,70 @@
+/* style-dashboard.css */
+body {
+    overflow-x: hidden; 
+}
+
+#sidebar-wrapper {
+    min-height: 100vh;
+    width: 250px; 
+    margin-left: -250px; 
+    transition: margin .25s ease-out;
+    background-color: #343a40; 
+}
+
+#sidebar-wrapper .sidebar-heading {
+    padding: 0.875rem 1.25rem;
+    font-size: 1.2rem;
+}
+
+#sidebar-wrapper .list-group {
+    width: 250px;
+}
+
+#sidebar-wrapper .list-group-item {
+    border: none;
+    padding: 1rem 1.25rem;
+}
+#sidebar-wrapper .list-group-item:hover {
+    background-color: #495057; 
+    color: #fff;
+}
+#sidebar-wrapper .list-group-item.active {
+    background-color: #0d6efd; 
+    color: #fff;
+    border:none;
+}
+
+#page-content-wrapper {
+    min-width: 100vw;
+    flex-grow: 1; 
+}
+
+#wrapper.toggled #sidebar-wrapper {
+    margin-left: 0; /* Tampilkan sidebar */
+}
+
+#wrapper.toggled #page-content-wrapper {
+}
+
+
+@media (min-width: 768px) { 
+    #sidebar-wrapper {
+        margin-left: 0; 
+    }
+
+    #page-content-wrapper {
+        min-width: 0;
+        width: 100%;
+    }
+
+    #wrapper.toggled #sidebar-wrapper {
+    }
+     #menu-toggle {
+        display: none; 
+    }
+}
+
+.card-header i {
+    margin-right: 0.5rem;
+}
+
